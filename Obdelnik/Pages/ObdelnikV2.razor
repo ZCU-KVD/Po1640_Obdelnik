@@ -1,0 +1,27 @@
+﻿@page "/obdelnik2"
+
+<PageTitle>Obdelník V2</PageTitle>
+
+<h1>Obdelnik V2 - bez tlačítka</h1>
+
+<div class="mb-3 mt-3">
+    <label for="stranaA" class="form-label">Zadej stranu A:</label>
+    <input type="number" class="form-control" id="stranaA" @bind-value="obdelnik.StranaA" placeholder="Zadej rozměr">
+</div>
+
+<div class="mb-3 mt-3">
+    <label for="stranaB" class="form-label">Zadej stranu B:</label>
+    <input type="number" class="form-control" id="stranaB" @bind-value="obdelnik.StranaB" placeholder="Zadej rozměr">
+</div>
+
+
+<div class="mt-2">
+    <h2>Výsledky</h2>
+    <p><strong>Obvod:</strong> @($"{obdelnik.Obvod:N0}")</p>
+    <p><strong>Obsah:</strong> @($"{obdelnik.Obsah:N0}")</p>
+    <p><strong>Uhlopříčka:</strong> @($"{obdelnik.Uhlopricka:N2}")</p>
+</div>
+
+@code {
+    private readonly Models.Obdelnik2 obdelnik = new Models.Obdelnik2();
+}
